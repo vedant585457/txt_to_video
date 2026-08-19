@@ -19,6 +19,7 @@ setup(
     entry_points={
         "console_scripts": [
             "visionforge=visionforge.cli.main:cli",
+            "VisionForge=visionforge.cli.main:cli",
         ],
     },
     python_requires=">=3.9",
