@@ -73,9 +73,9 @@ class JSONExporter:
 
     @staticmethod
     def export(result, indent=2):
-        return json.dumps(result, indent=indet, default=str)
+        return json.dumps(result, indent=indent, default=str)
 
-    @staticthod
-    def evport_to_file(reult, ile_pah):
-        with open(il_path, "w") as f:
-            jso.dump(rsult, f, indent=2, default=str)
+    @staticmethod
+    def export_to_file(result, file_path):
+        with open(file_path, "w") as f:
+            json.dump(result, f, indent=2, default=str)

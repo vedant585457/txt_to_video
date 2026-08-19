@@ -1,0 +1,3 @@
+[console_scripts]
+VisionForge = visionforge.cli.main:cli
+visionforge = visionforge.cli.main:cli

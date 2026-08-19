@@ -46,16 +46,17 @@ def analyze(path, model, mode, frames, interval, output,
         click.echo("No valid files.", err=True)
         sys.exit(1)
 
-    images, videos = FileValidator.split_by_type(valid)
+    image_paths, video_paths = FileValidator.split_by_type(valid)
     image_proc = ImageProcessor(client)
     video_proc = VideoProcessor(client)
 
     for p in valid:
+        p_obj = Path(p).resolve()
         click.echo(f"Analyzing: {p}")
-        if str(p) in [str(x) for x in images]:
+        if p_obj in [x.resolve() for x in image_paths]:
             res = image_proc.analyze(p, model=model, prompt=prompt)
             click.echo(Formatter.format(res, output))
-        elif str(p) in [str(x) for x in videos]:
+        elif p_obj in [x.resolve() for x in video_paths]:
             res = video_proc.analyze_with_summary(p, model=model, mode=mode)
             click.echo(Formatter.format(res, output))
 

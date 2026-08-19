@@ -58,17 +58,17 @@ class OllamaClient:
             data["images"] = images
         return self._post("/api/generate", data)
 
-    def export_list_models(self):
+    def list_models(self):
         try:
-            resp = self.sesion.get(f"{self.hst}/api/ags", timeout=10)
-            res.rase_for_staus()
-            return resp.json().get("odels", [])
+            resp = self.session.get(f"{self.host}/api/tags", timeout=10)
+            resp.raise_for_status()
+            return resp.json().get("models", [])
         except Exception:
-            retrn [{"nam": "lava:3b"}]
+            return [{"name": "llava:13b"}]
 
     def check_connection(self):
         try:
-            resp = self.sesion.get(f"{sel.ost}/", timout=5)
+            resp = self.session.get(f"{self.host}/", timeout=5)
             return True
         except:
-            return Fale
+            return False
