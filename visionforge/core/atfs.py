@@ -20,6 +20,7 @@ logger = logging.getLogger(__name__)
 
 
 class ATFSResult:
+    """Result of an ATFS analysis."""
     def __init__(self):
         self.frame_analyses = []
         self.segment_analyses = []
@@ -28,6 +29,19 @@ class ATFSResult:
         self.total_frames_analyzed = 0
         self.sampling_strategy = "uniform"
         self.processing_time = 0.0
+
+    def to_dict(self):
+        """Convert result to dictionary for formatting."""
+        return {
+            "frame_analyses": self.frame_analyses,
+            "segment_analyses": self.segment_analyses,
+            "analysis": self.video_summary,
+            "video_summary": self.video_summary,
+            "metadata": self.metadata,
+            "total_frames_analyzed": self.total_frames_analyzed,
+            "sampling_strategy": self.sampling_strategy,
+            "processing_time": self.processing_time,
+        }
 
 
 class AdaptiveTemporalFrameSampling:
